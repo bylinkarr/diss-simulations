@@ -1,0 +1,85 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf" x:Class="DISS_SEM1_Neupauer.MainWindow" Title="DISS 1 · Zásobovanie skladu" Width="1280" Height="880" MinWidth="1050" MinHeight="720" Closing="Window_Closing">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+            <TextBlock Text="DISS 1 · Zásobovanie skladu" FontSize="26" FontWeight="SemiBold"/>
+            <TextBlock Text="Porovnanie dodávateľských stratégií a nákladov na zásoby" Foreground="#64748B" Margin="0,4,0,0"/>
+        </StackPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <GroupBox Header="Parametre simulácie">
+                <StackPanel x:Name="SettingsPanel">
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="Počet replikácií"/>
+                            <TextBox x:Name="countReplications" Text="1000" Width="110"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="Graf od (%)"/>
+                            <TextBox x:Name="percentage" Text="20" Width="110"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="Výpis každú N-tú"/>
+                            <TextBox x:Name="everyX" Text="10" Width="110"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="Seed (voliteľný)"/>
+                            <TextBox x:Name="Seed" Text="" Width="110"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,14,0">
+                            <TextBlock Text="Počet týždňov"/>
+                            <TextBox x:Name="Weeks" Text="30" Width="110"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Margin="0,6,0,10">
+                        <RadioButton x:Name="StrategyA" Content="Stratégia A" Margin="0,0,24,0" IsChecked="True"/>
+                        <RadioButton x:Name="StrategyB" Content="Stratégia B" Margin="0,0,24,0"/>
+                        <RadioButton x:Name="StrategyC" Content="Stratégia C" Margin="0,0,24,0"/>
+                        <RadioButton x:Name="StrategyD" Content="Stratégia D" Margin="0,0,24,0"/>
+                        <RadioButton x:Name="StrategyCustom" Content="Stratégia z plánu" Margin="0,0,24,0"/>
+                    </WrapPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Vybrať plán…" Click="ChoosePlan_Click"/>
+                        <TextBox x:Name="CustomPath" Text="custom.txt"/>
+                    </DockPanel>
+                </StackPanel>
+            </GroupBox>
+            <StackPanel Grid.Row="1">
+                <WrapPanel Margin="0,0,0,10">
+                    <Button x:Name="StartButton" Content="Spustiť replikácie" Click="Button_Click"/>
+                    <Button x:Name="OneButton" Content="Jedna replikácia" Click="Button_Click_1"/>
+                    <Button x:Name="StopButton" Content="Zastaviť" Click="Stop" IsEnabled="False"/>
+                    <TextBlock x:Name="RunStatus" Text="Pripravené" Foreground="#475569" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                </WrapPanel>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Náklady: " FontSize="18" VerticalAlignment="Center"/>
+                <Label x:Name="Result" Content="—" FontSize="22" FontWeight="SemiBold"/>
+            </StackPanel>
+            <GroupBox Grid.Row="3" Header="Priebeh simulácie">
+                <Grid>
+                    <lvc:CartesianChart x:Name="ChartReplications" DisableAnimations="True" Margin="8">
+                        <lvc:CartesianChart.AxisX>
+                            <lvc:Axis Title="Dokončená replikácia"/>
+                        </lvc:CartesianChart.AxisX>
+                        <lvc:CartesianChart.AxisY>
+                            <lvc:Axis Title="Priemerné náklady"/>
+                        </lvc:CartesianChart.AxisY>
+                    </lvc:CartesianChart>
+                    <lvc:CartesianChart x:Name="OneChart" DisableAnimations="True" Margin="8">
+                        <lvc:CartesianChart.AxisX>
+                            <lvc:Axis Title="Deň"/>
+                        </lvc:CartesianChart.AxisX>
+                        <lvc:CartesianChart.AxisY>
+                            <lvc:Axis Title="Denné náklady"/>
+                        </lvc:CartesianChart.AxisY>
+                    </lvc:CartesianChart>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>

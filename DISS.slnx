@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="apps/Furniture/Furniture.Desktop.csproj"/>
+  <Project Path="apps/Warehouse/Warehouse.Desktop.csproj"/>
+  <Project Path="src/Furniture/Furniture.csproj"/>
+  <Project Path="src/Randomization/Randomization.csproj"/>
+  <Project Path="src/Simulation/Simulation.csproj"/>
+  <Project Path="src/Warehouse/Warehouse.csproj"/>
+  <Project Path="tests/Verification/Verification.csproj"/>
+</Solution>
